@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f6f2e9;
+  --bg-surface: #fdfbf6;
+  --bg-subtle: #ede7d9;
+  --border-subtle: #ddd5c5;
+  --border-strong: #c7bda9;
+  --text-primary: #1c1f1d;
+  --text-secondary: #49524c;
+  --text-muted: #636962;
+  --accent-emerald: #1e7a5f;
+  --accent-emerald-hover: #145945;
+  --accent-ember: #c96a32;
+  --accent-ember-hover: #a64e1e;
+  --accent-brick: #a63d34;
+  --rail-bg: #1c1f1d;
+  --rail-surface: #252a27;
+  --rail-border: #353c38;
+  --rail-text: #f3efe6;
+  --rail-muted: #a8afa9;
+}
+
+.dark {
+  --bg-canvas: #161917;
+  --bg-surface: #1f2421;
+  --bg-subtle: #282e2a;
+  --border-subtle: #353c38;
+  --border-strong: #49524c;
+  --text-primary: #f3efe6;
+  --text-secondary: #c9cec9;
+  --text-muted: #98a099;
+  --accent-emerald: #289675;
+  --accent-emerald-hover: #3eb08e;
+  --accent-ember: #d97c44;
+  --accent-ember-hover: #e59766;
+  --accent-brick: #d16258;
+  --rail-bg: #121513;
+  --rail-surface: #1c1f1d;
+  --rail-border: #2c332f;
+  --rail-text: #f3efe6;
+  --rail-muted: #9fa6a0;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-emerald);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .cp-surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .cp-subtle {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .cp-divider {
+    border-color: var(--border-subtle);
+  }
+
+  .cp-text-primary {
+    color: var(--text-primary);
+  }
+
+  .cp-text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .cp-text-muted {
+    color: var(--text-muted);
+  }
+
+  .cp-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cp-grid-pattern {
+    background-image: linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .cp-grid-pattern-light {
+    background-image: linear-gradient(to right, rgba(28, 31, 29, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 31, 29, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+/* Subtle custom scrollbars for operational tables and drawers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 105, 98, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 105, 98, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
